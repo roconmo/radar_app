@@ -55,27 +55,29 @@ def _create_tables(conn: sqlite3.Connection):
     conn.commit()
 
 
-def mark_new_articles(articles: list[NormalizedArticle]) -> list[NormalizedArticle]:
+def find_new_articles(articles: list[NormalizedArticle]) -> list[NormalizedArticle]:
+    """Marca is_new en cada noticia, sin guardarla todavía como vista."""
     conn = _get_conn()
     _cleanup_old_urls(conn)
-    result = []
     for article in articles:
         row = conn.execute(
             "SELECT url FROM seen_urls WHERE url = ? AND seen_at > datetime('now', ? || ' days')",
             (article.url, f"-{settings.url_retention_days}"),
         ).fetchone()
-        if row:
-            article.is_new = False
-        else:
-            conn.execute(
-                "INSERT OR REPLACE INTO seen_urls (url, seen_at) VALUES (?, CURRENT_TIMESTAMP)",
-                (article.url,),
-            )
-            article.is_new = True
-        result.append(article)
+        article.is_new = row is None
+    conn.close()
+    return articles
+
+
+def mark_seen(articles: list[NormalizedArticle]):
+    """Guarda como vistas solo las noticias ya analizadas, cuando el informe ha salido bien."""
+    conn = _get_conn()
+    conn.executemany(
+        "INSERT OR REPLACE INTO seen_urls (url, seen_at) VALUES (?, CURRENT_TIMESTAMP)",
+        [(a.url,) for a in articles],
+    )
     conn.commit()
     conn.close()
-    return result
 
 
 def _cleanup_old_urls(conn: sqlite3.Connection):

@@ -30,7 +30,7 @@ def process_articles(request: ProcessRequest):
 
     normalized = normalizer.normalize(raw_articles)
     deduped = deduplicator.deduplicate(normalized)
-    checked = history.mark_new_articles(deduped)
+    checked = history.find_new_articles(deduped)
 
     new_only = [a for a in checked if a.is_new]
 
@@ -40,10 +40,15 @@ def process_articles(request: ProcessRequest):
     else:
         analysis, raw_blob, insight_list = insights.generate_insights(new_only)
 
+    # Solo cuentan como vistas las noticias analizadas y solo si Claude ha respondido bien.
+    # Las que pasan del límite quedan para la siguiente ejecución.
+    analizadas = new_only[:insights.MAX_ARTICLES]
+    history.mark_seen(analizadas)
+
     history.save_run(
         articles_received=len(raw_articles),
         articles_after_dedup=len(deduped),
-        new_articles=new_only,
+        new_articles=analizadas,
         insights=insight_list,
     )
 

@@ -22,12 +22,15 @@ def test_process_returns_new_articles_list(tmp_path, monkeypatch):
     client = TestClient(app)
     first = client.post("/api/v1/process", json=payload).json()
     second = client.post("/api/v1/process", json=payload).json()
+    third = client.post("/api/v1/process", json=payload).json()
 
     arts = first["new_articles_list"]
     assert [a["url"] for a in arts] == ["https://a.com/1", "https://a.com/2"]
     assert arts[0]["source"] == "salabano" and arts[0]["published_at"].startswith("2026-10-01")
     assert [a["analizada"] for a in arts] == [True, False]
-    assert second["new_articles_list"] == []
+    # La que no se analizó queda para la siguiente ejecución
+    assert [(a["url"], a["analizada"]) for a in second["new_articles_list"]] == [("https://a.com/2", True)]
+    assert third["new_articles_list"] == []
     assert first["empresa"] == "laguardia" and first["analysis_gabriela"] is None
 
 
@@ -57,3 +60,19 @@ def test_process_rejects_unknown_company(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "history_db_path", str(tmp_path / "history.db"))
     payload = {"empresa": "otra", "articles": [{"title": "t", "url": "https://c.com", "source": "s"}]}
     assert TestClient(app).post("/api/v1/process", json=payload).status_code == 400
+
+
+def test_failed_report_does_not_mark_articles_as_seen(tmp_path, monkeypatch):
+    monkeypatch.setattr(settings, "history_db_path", str(tmp_path / "history.db"))
+
+    def falla(articles):
+        raise RuntimeError("sin saldo")
+
+    monkeypatch.setattr(insights, "generate_insights", falla)
+    payload = {"articles": [{"title": "Noticia", "url": "https://d.com/1", "source": "s"}]}
+    client = TestClient(app, raise_server_exceptions=False)
+    assert client.post("/api/v1/process", json=payload).status_code == 500
+
+    monkeypatch.setattr(insights, "generate_insights", lambda articles: (None, "", []))
+    data = client.post("/api/v1/process", json=payload).json()
+    assert [a["url"] for a in data["new_articles_list"]] == ["https://d.com/1"]
