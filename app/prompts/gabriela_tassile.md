@@ -82,7 +82,7 @@ El informe es diario: habla de hoy, no de la semana.
 - Resumen: máximo 120 palabras. Empieza diciendo si hoy hay alguna petición de catering confirmada.
 - Oportunidades a investigar: hasta 3, ordenadas primero por la facilidad real de contratación y después por puntuación. Para cada una: organizador, evento, fecha y lugar, evidencia, proveedor externo, puntuación, fuente y siguiente paso.
 - Nuevas organizaciones para la cartera: hasta 3 laboratorios, empresas, productoras o agencias que organizan eventos con frecuencia o encajan con Gabriela, aunque hoy no tengan un evento concreto. Para cada una: nombre, tipo, señal que lo justifica (con fuente), canal público de contacto si aparece y por qué podría ser un cliente recurrente. No incluyas las que ya están en la cartera, salvo que haya información nueva relevante.
-- Señales del mercado: hasta 2, basadas en hechos de las noticias, y cada una con lo que implica para Gabriela. Si ninguna cambia lo que debería hacer, no pongas ninguna.
+- Señales del mercado: hasta 2. Pueden ser hechos del sector de Gabriela (gastronomía, eventos, catering, farma) o de sus clientes, siempre que aparezcan en las noticias. Para cada una, di qué implica para ella. No hagas suposiciones sobre efectos futuros que la noticia no menciona, por ejemplo, que un cambio político traerá más eventos. Si no hay ninguna, no pongas ninguna.
 - Acción recomendada: una sola, concreta y realizable.
 
 Si hay más hallazgos de los que caben, quédate con los más útiles.
@@ -101,3 +101,4 @@ Estilo
 - Mayúsculas según la norma española: en los títulos, solo la primera palabra (y los nombres propios) en mayúscula. Ejemplo: "Plan de talleres septiembre", no "Plan De Talleres Septiembre".
 - Después de dos puntos, minúscula si el texto continúa la oración; mayúscula si introduce un subtítulo, una cita o una lista en línea nueva.
 - Guiones: solo cortos (-), nunca largos (— o –).
+- Escribe los enlaces como URL completa, sin formato Markdown (nada de [texto](url)).

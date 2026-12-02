@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -113,7 +114,7 @@ Devuelve un JSON con esta estructura exacta (sin markdown, JSON puro). Cada camp
   "resumen": "máximo 120 palabras. Empieza diciendo si hoy hay alguna petición de catering confirmada",
   "oportunidades_inmediatas": "oportunidades a investigar: hasta 3, ordenadas primero por la facilidad real de contratación y después por puntuación. Para cada una: organizador, evento, fecha y lugar, evidencia, proveedor externo (admitido según la fuente, pendiente de verificar o probablemente exclusivo del espacio), puntuación con los cinco criterios y su máximo (ejemplo: Puntuación: 55/100 (tipo de cliente 30/30, necesidad 0/30, cercanía 15/15, fecha 10/15, contacto 0/10)), fuente con enlace y siguiente paso. Si no hay ninguna verificable, escribe exactamente: Hoy no hay oportunidades verificables.",
   "nuevas_organizaciones": "hasta 3. Para cada una: nombre, tipo, señal que lo justifica con su fuente, canal público de contacto si aparece y por qué podría ser un cliente recurrente. Si no hay ninguna, cadena vacía",
-  "senales_mercado": "hasta 2, basadas en hechos de las noticias, cada una con lo que implica para Gabriela. Si ninguna cambia lo que debería hacer, cadena vacía",
+  "senales_mercado": "hasta 2, basadas en hechos de las noticias (del sector gastronómico y de eventos o de sus clientes), cada una con lo que implica para Gabriela. Sin suposiciones que la noticia no recoja. Si no hay ninguna, cadena vacía",
   "accion_semana": "acción recomendada: una sola, concreta y realizable"
 }}"""
 
@@ -155,6 +156,18 @@ def generate_gabriela(
     return _to_gabriela_analysis(data), news_block
 
 
+_MD_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+
+
+def _sin_markdown(texto: str) -> str:
+    """Convierte [texto](url) en un enlace normal, porque el correo no entiende Markdown."""
+    def cambiar(m: re.Match) -> str:
+        etiqueta, url = m.group(1).strip(), m.group(2)
+        limpia = re.sub(r"^https?://", "", etiqueta).removeprefix("www.").rstrip("/")
+        return url if limpia and limpia in url else f"{etiqueta} ({url})"
+    return _MD_LINK.sub(cambiar, texto)
+
+
 def _to_gabriela_analysis(data: dict) -> GabrielaAnalysis:
     """Acepta texto o listas en cada campo y lo deja todo como texto para el correo."""
     campos = {}
@@ -164,5 +177,5 @@ def _to_gabriela_analysis(data: dict) -> GabrielaAnalysis:
             valor = "\n".join(
                 json.dumps(v, ensure_ascii=False) if isinstance(v, dict) else str(v) for v in valor
             )
-        campos[campo] = str(valor or "").strip()
+        campos[campo] = _sin_markdown(str(valor or "").strip())
     return GabrielaAnalysis(**campos)

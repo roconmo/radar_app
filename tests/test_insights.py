@@ -49,3 +49,9 @@ def test_analysis_without_linkedin_draft_is_still_valid():
     campos = ["senales_relevantes", "early_signals", "market_shifts", "implicaciones", "oportunidades",
               "riesgos", "marcas_mencionadas", "temas_clave", "recomendacion_dia"]
     assert LaguardiaAnalysis(**{c: "" for c in campos}).post_linkedin == ""
+
+
+def test_gabriela_quita_enlaces_markdown():
+    from app.services.insights import _to_gabriela_analysis
+    a = _to_gabriela_analysis({"nuevas_organizaciones": "Web: [www.unefarma.es](https://www.unefarma.es) y [la guía](https://x.com/g.pdf)"})
+    assert a.nuevas_organizaciones == "Web: https://www.unefarma.es y la guía (https://x.com/g.pdf)"
