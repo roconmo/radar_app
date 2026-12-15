@@ -115,7 +115,7 @@ Devuelve un JSON con esta estructura exacta (sin markdown, JSON puro). Cada camp
   "oportunidades_inmediatas": "oportunidades a investigar: hasta 3, ordenadas primero por la facilidad real de contratación y después por puntuación. Para cada una: organizador, evento, fecha y lugar, evidencia, proveedor externo (admitido según la fuente, pendiente de verificar o probablemente exclusivo del espacio), puntuación con los cinco criterios y su máximo (ejemplo: Puntuación: 55/100 (tipo de cliente 30/30, necesidad 0/30, cercanía 15/15, fecha 10/15, contacto 0/10)), fuente con enlace y siguiente paso. Si no hay ninguna verificable, escribe exactamente: Hoy no hay eventos con fecha y organizador claros para contactar.",
   "nuevas_organizaciones": "hasta 3. Para cada una: nombre, tipo, señal que lo justifica con su fuente, canal público de contacto si aparece y por qué podría ser un cliente recurrente. Si no hay ninguna, cadena vacía",
   "senales_mercado": "hasta 2, basadas en hechos de las noticias (del sector gastronómico y de eventos o de sus clientes), cada una con lo que implica para Gabriela. Sin suposiciones que la noticia no recoja. Si no hay ninguna, cadena vacía",
-  "accion_semana": "acción recomendada: una sola, concreta y realizable"
+  "accion_semana": "lo más interesante de hoy: una sola cosa, la más prometedora del informe, y en una o dos frases por qué. Escríbelo como una observación, no como una orden: nada de imperativos ni de «debería». Si no hay nada que destaque, cadena vacía"
 }}"""
 
 
