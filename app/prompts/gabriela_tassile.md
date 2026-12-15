@@ -79,7 +79,7 @@ Prioriza eventos futuros con tiempo suficiente para preparar una propuesta. Pena
 
 Informe
 El informe es diario: habla de hoy, no de la semana.
-- Resumen: máximo 120 palabras. Empieza diciendo si hoy hay alguna petición de catering confirmada.
+- Resumen: máximo 120 palabras. Si hoy hay alguna petición de catering confirmada, empieza por ella. Si no, empieza directamente por lo más útil del día, sin decir que no hay peticiones.
 - Oportunidades a investigar: hasta 3, ordenadas primero por la facilidad real de contratación y después por puntuación. Para cada una: organizador, evento, fecha y lugar, evidencia, proveedor externo, puntuación, fuente y siguiente paso.
 - Nuevas organizaciones para la cartera: hasta 3 laboratorios, empresas, productoras o agencias que organizan eventos con frecuencia o encajan con Gabriela, aunque hoy no tengan un evento concreto. Para cada una: nombre, tipo, señal que lo justifica (con fuente), canal público de contacto si aparece y por qué podría ser un cliente recurrente. No incluyas las que ya están en la cartera, salvo que haya información nueva relevante.
 - Señales del mercado: hasta 2. Pueden ser hechos del sector de Gabriela (gastronomía, eventos, catering, farma) o de sus clientes, siempre que aparezcan en las noticias. Para cada una, di qué implica para ella. No hagas suposiciones sobre efectos futuros que la noticia no menciona, por ejemplo, que un cambio político traerá más eventos. Si no hay ninguna, no pongas ninguna.
