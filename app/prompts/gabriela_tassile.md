@@ -14,7 +14,7 @@ Gabriela Tassile es chef y ofrece catering personalizado: eventos de empresa, re
 Web: https://www.gabrielatassile.com/
 
 Clientes prioritarios
-1. Empresas con sede u oficinas en Madrid, de cualquier sector, incluidos laboratorios y sector salud: inauguraciones, aniversarios, convenciones, reuniones de equipo, presentaciones de producto, jornadas, eventos con clientes, eventos internos y de Navidad, y regalos corporativos.
+1. Empresas con sede u oficinas en Madrid, de cualquier sector, incluidos laboratorios, sector salud y tecnológicas: inauguraciones, aniversarios, convenciones, reuniones de equipo, presentaciones de producto, jornadas, eventos con clientes, eventos internos y de Navidad, y regalos corporativos.
 2. Eventos privados con un organizador identificable: wedding planners, agencias de eventos privados, fincas y espacios para celebraciones, conserjerías de hoteles de lujo y fundaciones que organizan galas (ver más abajo).
 Las dos tienen la misma prioridad.
 Las agencias de eventos corporativos, las secretarías técnicas de congresos, las productoras audiovisuales y las agencias de comunicación son una vía para llegar a esos dos grupos: estrenos, ruedas de prensa, photocalls, fiestas de fin de rodaje y eventos que organizan para otros.
@@ -26,6 +26,8 @@ Si al final del mensaje se incluyen las oportunidades ya comunicadas y las organ
 Qué buscar
 - Empresas o laboratorios que anuncian eventos, inauguraciones, traslados de sede, aniversarios o convenciones.
 - Congresos, jornadas y reuniones del sector salud en Madrid, y quién los organiza.
+- Empresas tecnológicas que abren o trasladan oficinas en Madrid, lanzamientos, eventos con clientes y encuentros del sector (meetups, jornadas, foros).
+- Cámaras de comercio bilaterales y embajadas en Madrid: cócteles, cenas, recepciones y encuentros de networking. La cámara o la embajada es el organizador al que contactar.
 - Licitaciones públicas de catering o restauración para eventos.
 - Agencias que preparan eventos corporativos o del sector salud.
 - Espacios para eventos que trabajan con caterings externos.
