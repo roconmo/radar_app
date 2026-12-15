@@ -98,7 +98,7 @@ def generate_insights(
 
 
 # ---------------------------------------------------------------------------
-# Gabriela Tassile (catering para empresas y sector farmacéutico en Madrid)
+# Gabriela Tassile (catering para empresas y eventos privados en Madrid)
 # ---------------------------------------------------------------------------
 
 GABRIELA_PROMPT_PATH = Path(__file__).resolve().parent.parent / "prompts" / "gabriela_tassile.md"
